@@ -1,50 +1,40 @@
-# BistroBuddies Promo
+# BistroBuddies Promo Website
 
-Static Android app promotional site built with React, Vite, TypeScript, CSS Modules, and self-hosted Fraunces and Manrope fonts. GSAP and its React integration are installed for the later motion phase.
+A one-page site that introduces the BistroBuddies coffee ordering app and offers the Android download.
 
-## Development
+**Live:** https://bistrobuddies-promo.vercel.app
 
-```sh
+## What is on the page
+
+Hero with a phone mockup, how it works, features, origin story, film and download sections, with keyboard skip link and reduced-motion defaults.
+
+## Tech stack
+
+React, Vite, TypeScript, CSS Modules, GSAP, self-hosted Fraunces and Manrope fonts. No backend, forms, analytics or external font requests.
+
+## Run locally
+
+```bash
 npm ci
 npm run dev
 ```
 
-## Validation and production build
+## Checks and production build
 
-```sh
+```bash
 npm run typecheck
 npm run lint
 npm run test:assets
-npm run build
+npm run build     # includes the public asset safety check
 npm run preview
 ```
 
-`npm run build` runs the public asset safety check **before** TypeScript and Vite, then verifies the generated `dist/`. Use this command for production builds. `npm run check:assets` and `npm run check:dist` also run the checks independently.
+On Windows, if the build reports `robots.txt: approved SHA-256 mismatch`, Git converted the line endings. Clone with `git clone -c core.autocrlf=false`.
 
 ## Public asset policy
 
-Vite copies everything in `public/`, including files the site never references. Keep private source material outside this repository.
+Everything in `public/` is published, so `scripts/public-assets.json` records an approved SHA-256 digest for each file. The build fails on an unreviewed, altered, missing or restricted file. Review a new asset by eye before adding its digest.
 
-- `scripts/public-assets.json` records the reviewed paths and SHA-256 digests for the 21 screenshots, original logo, and APK.
-- The guard rejects restricted filenames at any depth, known restricted file hashes even after renaming, unreviewed files, symbolic links, missing assets, and altered reviewed bytes.
-- New public assets require a content review and a deliberate update to the policy. Do not automatically regenerate the allowlist from everything in `public/`.
-- The guard checks file identity, not the meaning of new image content. A changed or newly approved image still needs visual privacy review.
-- The five restricted screenshots were moved to the approved external backup folder. Their backup records are outside the repository; no private image is needed to run the guard tests.
+## My role
 
-The APK remains at `public/downloads/BistroBuddies.apk`. The build copies it to `dist/downloads/BistroBuddies.apk` and verifies SHA-256:
-
-```text
-12bf82b502500f2eabd9e2942fa60c5624b62e135494a20a4ee8154a446cd5fd
-```
-
-## Foundation
-
-- `src/styles/`: design tokens, Fontsource imports, base styles, focus and reduced-motion defaults.
-- `src/components/`: Container, Button, SectionLabel, CoffeeRing, ScreenshotFrame, Header, Footer, and PageShell, each with a CSS Module.
-- `src/content/assets.ts`: approved screenshot metadata, download metadata, and official logo reference.
-- `src/content/navigation.ts`: shared in-page navigation.
-- `docs/superpowers/specs/2026-10-23-bistrobuddies-promo-design.md`: approved design direction.
-
-Phase 2 includes static structural sections with working navigation and downloads. Full hero choreography, the pinned screenshot walkthrough, detailed feature visuals, and the Brag film are later work. The film section is an explicit coming-soon placeholder with no play control.
-
-The site has no backend, forms, analytics, or external font requests. Deployment and Phase 3 require separate approval.
+Lead Full-Stack Developer.
